@@ -749,8 +749,8 @@
                     <button onclick="resetToDefaultData()"
                         class="w-full flex items-center justify-between p-3.5 rounded-xl bg-rose-950/30 hover:bg-rose-950/60 border border-rose-500/30 transition-colors text-left">
                         <div>
-                            <div class="text-xs font-bold text-rose-300">Khôi phục dữ liệu gốc (3 Học kỳ)</div>
-                            <div class="text-[11px] text-rose-400/80">Đặt lại về danh sách môn học mẫu ban đầu</div>
+                            <div class="text-xs font-bold text-rose-300">Xóa toàn bộ bảng điểm (Làm mới)</div>
+                            <div class="text-[11px] text-rose-400/80">Đưa bảng điểm về trạng thái trống ban đầu</div>
                         </div>
                         <i data-lucide="rotate-ccw" class="w-4 h-4 text-rose-400"></i>
                     </button>
@@ -781,36 +781,8 @@
             const STORAGE_PROGRAM_CREDITS_KEY = 'unitrack_program_credits';
             const DEFAULT_PROGRAM_CREDITS = 121;
 
-            // Dữ liệu mẫu thực tế 3 học kỳ
-            const DEFAULT_COURSES = [
-                // Học kỳ 1
-                { id: 'c1', semester: 'Học kỳ 1', code: '002341', name: 'Kinh tế vi mô', credits: 3, score10: 6.70, includeInGpa: true },
-                { id: 'c2', semester: 'Học kỳ 1', code: '003428', name: 'Nguyên lý kế toán', credits: 3, score10: 7.20, includeInGpa: true },
-                { id: 'c3', semester: 'Học kỳ 1', code: '103198', name: 'Giải tích và ứng dụng trong kinh tế', credits: 3, score10: 7.00, includeInGpa: true },
-                { id: 'c4', semester: 'Học kỳ 1', code: '100651', name: 'Triết học Mác - Lênin', credits: 3, score10: 6.60, includeInGpa: true },
-                { id: 'c5', semester: 'Học kỳ 1', code: '102388', name: 'Quản trị học', credits: 3, score10: 8.10, includeInGpa: true },
-                { id: 'c6', semester: 'Học kỳ 1', code: '102444', name: 'Luật kinh doanh', credits: 2, score10: 8.10, includeInGpa: true },
-                { id: 'c7', semester: 'Học kỳ 1', code: '999998', name: 'Thi phân loại anh văn đầu vào', credits: 0, score10: 4.60, includeInGpa: false },
-                // Học kỳ 2
-                { id: 'c8', semester: 'Học kỳ 2', code: '002400', name: 'Kỹ năng giao tiếp', credits: 2, score10: 8.50, includeInGpa: true },
-                { id: 'c9', semester: 'Học kỳ 2', code: '001625', name: 'Lịch sử Đảng Cộng sản Việt Nam', credits: 2, score10: 7.60, includeInGpa: true },
-                { id: 'c10', semester: 'Học kỳ 2', code: '002349', name: 'Kinh tế vĩ mô', credits: 3, score10: 6.40, includeInGpa: true },
-                { id: 'c11', semester: 'Học kỳ 2', code: '102392', name: 'Marketing căn bản', credits: 3, score10: 7.80, includeInGpa: true },
-                { id: 'c12', semester: 'Học kỳ 2', code: '102246', name: 'Anh văn 1', credits: 3, score10: 7.60, includeInGpa: true },
-                { id: 'c13', semester: 'Học kỳ 2', code: '001707', name: 'Giáo dục thể chất 1 (Cầu lông)', credits: 1, score10: 6.00, includeInGpa: false },
-                { id: 'c14', semester: 'Học kỳ 2', code: '001657', name: 'Giáo dục quốc phòng - an ninh 1', credits: 3, score10: 6.90, includeInGpa: false },
-                { id: 'c15', semester: 'Học kỳ 2', code: '001662', name: 'Giáo dục quốc phòng - an ninh 2', credits: 2, score10: 6.50, includeInGpa: false },
-                { id: 'c16', semester: 'Học kỳ 2', code: '001669', name: 'Giáo dục quốc phòng - an ninh 3', credits: 2, score10: 9.00, includeInGpa: false },
-                { id: 'c17', semester: 'Học kỳ 2', code: '001677', name: 'Giáo dục quốc phòng - an ninh 4', credits: 1, score10: 9.00, includeInGpa: false },
-                // Học kỳ 3
-                { id: 'c18', semester: 'Học kỳ 3', code: '002324', name: 'Kinh tế quốc tế', credits: 3, score10: 7.20, includeInGpa: true },
-                { id: 'c19', semester: 'Học kỳ 3', code: '007909', name: 'Thống kê ứng dụng', credits: 3, score10: 8.00, includeInGpa: true },
-                { id: 'c20', semester: 'Học kỳ 3', code: '000476', name: 'Chủ nghĩa xã hội khoa học', credits: 2, score10: 9.00, includeInGpa: true },
-                { id: 'c21', semester: 'Học kỳ 3', code: '003015', name: 'Logic học', credits: 2, score10: 8.60, includeInGpa: true },
-                { id: 'c22', semester: 'Học kỳ 3', code: '102123', name: 'Nghiên cứu thị trường', credits: 3, score10: 7.40, includeInGpa: true },
-                { id: 'c23', semester: 'Học kỳ 3', code: '001696', name: 'Giáo dục thể chất 2 (Thể dục Thể hình)', credits: 1, score10: null, includeInGpa: false },
-                { id: 'c24', semester: 'Học kỳ 3', code: '102247', name: 'Anh văn 2', credits: 3, score10: null, includeInGpa: true }
-            ];
+            // Danh sách môn học mặc định trống cho người dùng mới
+            const DEFAULT_COURSES = [];
 
             let appState = loadState();
             let trendChart = null;
@@ -1244,7 +1216,10 @@
                 });
 
                 if (filtered.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-500">Không tìm thấy môn học nào phù hợp.</td></tr>`;
+                    const emptyMsg = appState.courses.length === 0
+                        ? 'Chưa có môn học nào. Hãy bấm <strong class="text-slate-300">+ Thêm môn</strong> hoặc <strong class="text-indigo-400">Quét điểm từ ảnh (AI)</strong> để bắt đầu.'
+                        : 'Không tìm thấy môn học nào phù hợp.';
+                    tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-500">${emptyMsg}</td></tr>`;
                     return;
                 }
 
@@ -1711,7 +1686,7 @@ ${listStr}`;
 
             function resetToDefaultData() {
                 closeModal('modal-backup');
-                openConfirmModal('Khôi phục toàn bộ bảng điểm về dữ liệu gốc của 3 học kỳ ban đầu?', () => {
+                openConfirmModal('Xóa toàn bộ môn học và đưa bảng điểm về trạng thái trống ban đầu?', () => {
                     appState = {
                         targetGpa: 3.20,
                         totalCreditsTarget: DEFAULT_PROGRAM_CREDITS,
@@ -1719,7 +1694,7 @@ ${listStr}`;
                     };
                     saveState();
                     renderAll();
-                    showToast('Đã khôi phục dữ liệu gốc!');
+                    showToast('Đã làm mới bảng điểm trống!');
                 });
             }
 
